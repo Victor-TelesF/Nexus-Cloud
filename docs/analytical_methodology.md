@@ -28,7 +28,7 @@ As consultas em `sql/analysis/` selecionam a população, agregam no grão da pe
 - Em uma série temporal, verifique lacunas, mudanças de ano e fechamento do mês. A variação mensal implementada usa a linha observada anterior. Um relatório com `CURRENT_DATE` exige registrar a data da sessão.
 - Vincule, em cada análise visual, resultado, eixos, unidades e período à fonte. Saída salva registra uma execução anterior. Compare o visual com valores da mesma carga e registre a inspeção e os limites. [Rubrica de revisão](development/review_criteria.md)
 
-Na refatoração de 30/11/2026, os indicadores do [sumário do README](../README.md) foram reconciliados com os CSVs e recalculados em memória a partir do gerador, com semente `42`, identificador `nexus-cloud-v1`, data-base `2026-10-28` e versão 2. O hash do plano gerado coincidiu com o manifesto local. Esse controle cobre a reconstrução da carga e os valores comparados. Os CSVs carecem de metadados de extração e a sessão PostgreSQL estava indisponível nesta rodada.
+Na refatoração de 30/11/2026, os indicadores do [sumário executivo](../reports/executive_summary.md) foram reconciliados com os CSVs e recalculados em memória a partir do gerador, com semente `42`, identificador `nexus-cloud-v1`, data-base `2026-10-28` e versão 2. O hash do plano gerado coincidiu com o manifesto local. Esse controle cobre a reconstrução da carga e os valores comparados. Os CSVs carecem de metadados de extração e a sessão PostgreSQL estava indisponível nesta rodada.
 
 ## Divergências e cobertura
 
