@@ -34,7 +34,7 @@ Para definir uma data-base explicitamente em uma base vazia:
 docker compose run --rm seed python seeds/seed.py --init-schema --if-empty --seed 42 --as-of 2026-10-28
 ```
 
-A data-base não pode ser futura. A semente e a data-base não são suficientes para identificar sozinhas uma execução: preserve também a versão do gerador e os parâmetros do manifesto. Uma nova carga pode produzir resultados diferentes dos [CSVs disponíveis](../reports/).
+A data-base não pode ser futura. A semente e a data-base não são suficientes para identificar sozinhas uma execução: preserve também a versão do gerador e os parâmetros do manifesto. Uma nova carga pode produzir resultados diferentes dos [CSVs disponíveis](../reports/datasets/).
 
 ## Execução local opcional
 
@@ -55,4 +55,4 @@ O script resolve o modelo e o diretório padrão `.nexus-seed/` a partir de sua 
 
 O gerador valida tipos, chaves, valores, cronologia e quantidades antes da carga e compara os registros persistidos com os registros esperados. Há testes em [tests/test_seed.py](../tests/test_seed.py), incluindo cenários de reversão, repetição de carga e preservação de bases existentes. Os testes de integração exigem PostgreSQL descartável via `NEXUS_SEED_TEST_DSN` e criam bancos temporários.
 
-Na revisão documental de 18/11/2026, o comportamento foi conferido pela leitura do código, do Dockerfile e do Compose. Não houve nova carga, execução desses testes ou alteração dos volumes. A base representa um domínio fictício, com distribuições e valores definidos pelo gerador; não é uma amostra de operação real.
+Na revisão estrutural de 30/11/2026, a geração em memória com data-base `2026-10-28` reproduziu o hash do plano do manifesto local. A [metodologia](../docs/analytical_methodology.md#validação-e-reconciliação) descreve a reconciliação dos indicadores e sua cobertura. As distribuições e os valores descrevem o cenário fictício definido pelo gerador.

@@ -1,20 +1,13 @@
-# Análises em Jupyter
+# Investigações em Jupyter
 
-Os notebooks complementam as consultas SQL com exploração em pandas e visualizações em Matplotlib. Eles utilizam CSVs de `reports/` e consultas diretas ao PostgreSQL por meio de `dashboards.database`.
+Os notebooks exploram os dados sintéticos com pandas e Matplotlib. Cada investigação conecta sua pergunta de negócio às fontes, às células disponíveis e aos pontos que aguardam validação.
 
-## Conteúdo atual
+| Investigação | Conteúdo e estado |
+| --- | --- |
+| [Exploração inicial](exploratory_data_analysis.ipynb) | Leitura das tabelas comerciais e financeiras e inspeção de tipos. |
+| [Diagnóstico de contratações](commercial_performance.ipynb) | Séries de contratos e cadastros, consultas exploratórias e três observações. Em desenvolvimento. A atribuição do aumento a clientes já cadastrados permanece como hipótese. |
+| [Receita por mês e categoria](revenue_analysis.ipynb) | Participação acumulada, séries mensais e exploração de contratos pagantes, com saídas salvas. Em desenvolvimento. A conciliação mês × categoria e a interpretação do mix estão pendentes. |
+| [Segmentação da carteira](customer_segmentation.ipynb) | Escopo de comparação por estado e setor. Extração, análise e visualizações planejadas. |
+| [Concentração do saldo atrasado](financial_risk.ipynb) | Escopo de análise de risco por cliente. Extração, análise e visualizações planejadas. |
 
-- [00 · Exploração inicial](00-exploracao-inicial.ipynb): leitura de tabelas e inspeção de tipos e preenchimento, com saídas salvas. Não é uma análise finalizada.
-- [26 · Diagnóstico comercial](26-diagnostico-comercial.ipynb): série mensal de contratos e exploração dos cadastros de clientes, com gráficos salvos. Interpretação e validação pendentes.
-- [27 · Receita por categoria](27-mix-receita-categorias.ipynb): composição acumulada, receita mensal e consulta por mês/categoria, com gráficos salvos. Interpretação e validação pendentes.
-- [28 · Perfil dos clientes](28-segmentacao-carteira.ipynb) e [29 · Riscos financeiros](29-monitoramento-risco.ipynb): somente a descrição do escopo; análises ainda planejadas.
-
-O [acompanhamento técnico](../docs/03-progresso.md) registra o estado e as evidências. As saídas salvas não comprovam a execução sequencial da versão atual.
-
-## Execução
-
-Abra a raiz **Nexus-Cloud** no VS Code e selecione o kernel Python de `.venv`. O diretório de execução está configurado como a raiz do repositório, inclusive para notebooks em subpastas. Assim, caminhos como `reports/analise_avancada/20_evolucao_contratacoes_mensal.csv` partem dessa raiz.
-
-O preparo do ambiente, as extensões e as tarefas estão no [guia de ambiente](../docs/06-ambiente-analise.md). Os CSVs permitem ler os resultados exportados, mas os notebooks 26 e 27 também importam `dashboards.database`: essa importação exige `.env` configurado. As células com `pd.read_sql` ou `pd.read_sql_table` dependem do PostgreSQL disponível.
-
-As perguntas permanecem no [catálogo](../docs/02-desafios-sql.md#d26), e os requisitos de dados, métricas e gráficos estão na [especificação visual](../docs/04-visualizacoes-dashboard.md).
+Abra a raiz do repositório no VS Code e selecione o kernel de `.venv`. O diretório de execução no workspace é a raiz. Os CSVs carregados pelas células estão em `reports/datasets/`. Os notebooks comercial, de receita e de exploração usam `dashboards.database`, cuja importação requer configuração de conexão. As células de leitura SQL exigem PostgreSQL disponível. Saídas salvas correspondem a execuções anteriores. [Ambiente](../docs/environment_setup.md#ambiente-python-e-notebooks) · [Catálogo](../docs/business_questions.md) · [Registro de entregas](../docs/development/delivery_status.md)
