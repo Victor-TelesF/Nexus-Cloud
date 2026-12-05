@@ -2,6 +2,12 @@
   <img src="docs/assets/nexus-cloud-banner.svg" alt="Nexus Cloud — estudo de caso com dados sintéticos de infraestrutura em nuvem" width="100%">
 </p>
 
+<p align="center">
+  <a href="https://nexus-cloud-ykkthgg3bgcgwa4js88hjr.streamlit.app/">
+    <img src="https://static.streamlit.io/badges/streamlit_badge_black_white.svg" alt="Abrir o dashboard interativo no Streamlit">
+  </a>
+</p>
+
 # Nexus Cloud — Business & Financial Analytics
 
 Estudo de caso de análise de dados e SQL (PostgreSQL 17) sobre uma provedora fictícia de infraestrutura em nuvem B2B, acompanhando o ciclo entre cadastro, contratação, cobrança, pagamento e capacidade operacional.
@@ -50,7 +56,7 @@ uv run --locked python -m unittest discover -s tests
 
 ### Dashboard
 
-O dashboard lê somente os CSVs de `reports/datasets`, então não precisa do PostgreSQL no ar nem do `.env`. O `--server.address 127.0.0.1` mantém o servidor local acessível só a partir da sua máquina. Ele tem seis seções, uma por notebook ou domínio de análise:
+Explore o dashboard online em **[nexus-cloud-ykkthgg3bgcgwa4js88hjr.streamlit.app](https://nexus-cloud-ykkthgg3bgcgwa4js88hjr.streamlit.app/)**, ou rode-o localmente com o comando do passo 4. Ele lê somente os CSVs de `reports/datasets`, então não precisa do PostgreSQL no ar nem do `.env`; o `--server.address 127.0.0.1` mantém o servidor local acessível só a partir da sua máquina. São seis seções, uma por notebook ou domínio de análise:
 
 | Seção | O que mostra |
 | --- | --- |
@@ -63,14 +69,6 @@ O dashboard lê somente os CSVs de `reports/datasets`, então não precisa do Po
 
 A barra lateral filtra o período das séries mensais e permite excluir o mês parcial (out/2026, com dados só até a data-base).
 
-#### Dashboard online
-
-<!-- Depois de publicar no Streamlit Community Cloud, descomente a linha abaixo e troque a URL pela do seu app:
-**[Abrir o dashboard interativo →](https://SEU-APP.streamlit.app)**
--->
-
-Para publicar no [Streamlit Community Cloud](https://share.streamlit.io) (gratuito): crie um app apontando para este repositório, branch `main`, arquivo principal `dashboards/app.py` e Python 3.13. Como o app lê só os CSVs versionados, não precisa de banco nem de variáveis de ambiente. Se mudar as consultas, regenere os CSVs (veja *Dados e CSVs*) e faça commit deles, pois é o que o app publicado exibe.
-
 ### Dados e CSVs
 
 As consultas de `sql/analysis` não usam `CURRENT_DATE`: elas leem a data-base da carga em `nexus.data_base()`, função criada pelo `seed.py`. Os CSVs de `reports/datasets` são derivados do banco e das consultas por um script, e `reports/datasets/manifest.json` registra a data-base, o hash de cada consulta e o hash de cada CSV.
@@ -80,7 +78,7 @@ uv run --locked --env-file .env python -m scripts.export_datasets --check   # co
 uv run --locked --env-file .env python -m scripts.export_datasets           # regenera os CSVs e o manifesto
 ```
 
-A exportação se recusa a gravar quando a data-base do banco difere da do manifesto. Para adotar outra data-base de propósito, altere `--as-of` no `compose.yaml`, recrie o banco e rode a exportação com `--update-reference`. Se o `--check` apontar que o SQL mudou, regenere os CSVs e revise o diff antes de commitar.
+A exportação se recusa a gravar quando a data-base do banco difere da do manifesto. Para adotar outra data-base de propósito, altere `--as-of` no `compose.yaml`, recrie o banco e rode a exportação com `--update-reference`. Se o `--check` apontar que o SQL mudou, regenere os CSVs e revise o diff antes de commitar. O dashboard exibe exatamente os CSVs versionados, então o que for commitado aqui é o que aparece online.
 
 > Conexão local padrão no host: `127.0.0.1:5500` (configurável via `POSTGRES_PORT` no `.env`).
 
