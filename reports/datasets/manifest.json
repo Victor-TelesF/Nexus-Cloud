@@ -1,0 +1,275 @@
+{
+  "data_base": "2026-10-28",
+  "queries": {
+    "commercial_performance/active_contract_portfolio": {
+      "outputs": {
+        "commercial_performance/active_contract_portfolio.csv": {
+          "rows": 3738,
+          "sha256": "447aecee00abfa0c128d3a0c5c1f53a4b254dc8b23b29e4224b569693b72b457"
+        }
+      },
+      "sql": "sql/analysis/commercial_performance/active_contract_portfolio.sql",
+      "sql_sha256": "496b92f05fee135226919bcc81133f3b7abfe5e4499d1cac2b4fafb75af9f1c6"
+    },
+    "commercial_performance/available_services_above_price_threshold": {
+      "outputs": {
+        "commercial_performance/available_services_above_price_threshold.csv": {
+          "rows": 11,
+          "sha256": "a96c888752ebd93419f9e3b5b326f4555bb076e41ec41df7fa15995bf6a95ff3"
+        }
+      },
+      "sql": "sql/analysis/commercial_performance/available_services_above_price_threshold.sql",
+      "sql_sha256": "c4591cddb8827c6f022a6b27a47ee6ecfc610d6709169d39c0012b9f97f59c77"
+    },
+    "commercial_performance/cancelled_contract_share": {
+      "outputs": {
+        "commercial_performance/cancelled_contract_share.csv": {
+          "rows": 1,
+          "sha256": "777e2cd86b646ea643b40c677958957b7775c58fb63717ef66ca73f852209c22"
+        }
+      },
+      "sql": "sql/analysis/commercial_performance/cancelled_contract_share.sql",
+      "sql_sha256": "335da8623a8798cfcf61c72934271c2ee064ee4d99d9e2d52dd8dca26a0a368f"
+    },
+    "commercial_performance/expired_administratively_active_contracts": {
+      "outputs": {
+        "commercial_performance/expired_administratively_active_contracts.csv": {
+          "rows": 0,
+          "sha256": "f6887be192d6b42496e15b5c014873f8c6cd557e96062c235b77e0a83c4b329c"
+        }
+      },
+      "sql": "sql/analysis/commercial_performance/expired_administratively_active_contracts.sql",
+      "sql_sha256": "5cb1e0e0ad586a4dffa052ab88cc33f9a0aec44b6d085623cccc136511151c4c"
+    },
+    "commercial_performance/monthly_contract_starts": {
+      "outputs": {
+        "commercial_performance/monthly_contract_starts.csv": {
+          "rows": 36,
+          "sha256": "d1b52be847fc9cf032950202b89d8a05bc5832647dd2e19dbbd8b02abf1fbc2b"
+        }
+      },
+      "sql": "sql/analysis/commercial_performance/monthly_contract_starts.sql",
+      "sql_sha256": "dbe8e848526e456010bcc7c1d216ace1adb1536522ce554583ed01b59dcbde37"
+    },
+    "commercial_performance/service_prices_by_category": {
+      "outputs": {
+        "commercial_performance/service_prices_by_category.csv": {
+          "rows": 4,
+          "sha256": "71b0d4b56212bc72048a1e1e5fee5c2f93a3b4197a9efa319378950860a039e2"
+        }
+      },
+      "sql": "sql/analysis/commercial_performance/service_prices_by_category.sql",
+      "sql_sha256": "581a937caf35c335c39a45dd63b670e2c04ad59a71921ecf6b30d04f119e06d8"
+    },
+    "commercial_performance/services_never_contracted": {
+      "outputs": {
+        "commercial_performance/services_never_contracted.csv": {
+          "rows": 2,
+          "sha256": "5bd84cecf690fee03753034ae9667899e73a71d71dc564291eef506ab9df165a"
+        }
+      },
+      "sql": "sql/analysis/commercial_performance/services_never_contracted.sql",
+      "sql_sha256": "1f08137dd6eb4022a9825f2c85c008570f80314e788bfbf35824cf556b518145"
+    },
+    "commercial_performance/top_services_by_active_contracts": {
+      "outputs": {
+        "commercial_performance/top_services_by_active_contracts.csv": {
+          "rows": 10,
+          "sha256": "4c09a02d158e6a2969b09126b51144cf5b6f7b20aa426763b57f3367cfe8afed"
+        }
+      },
+      "sql": "sql/analysis/commercial_performance/top_services_by_active_contracts.sql",
+      "sql_sha256": "3b277e5950db344d4ffbb7275aaccd7314e2cc3440977961fc32d9990b93a87a"
+    },
+    "customer_intelligence/customer_geography": {
+      "outputs": {
+        "customer_intelligence/customer_geography.csv": {
+          "rows": 11,
+          "sha256": "07bc9cfb33185c56bda13827bc56226c48fce721c7b3217d5a499425060a750a"
+        }
+      },
+      "sql": "sql/analysis/customer_intelligence/customer_geography.sql",
+      "sql_sha256": "c1944e234296de701927d856f102dab6c1cc3a321900a6ba0fc5b3510f3bc215"
+    },
+    "customer_intelligence/customers_with_history_without_active_contracts": {
+      "outputs": {
+        "customer_intelligence/customers_with_history_without_active_contracts.csv": {
+          "rows": 20,
+          "sha256": "0e19bb4d656c053f974f8f00acbcf6b3a2785ec1a3760fd3c0112eabd0874209"
+        }
+      },
+      "sql": "sql/analysis/customer_intelligence/customers_with_history_without_active_contracts.sql",
+      "sql_sha256": "d15118dba75329db4b8ecca7fd8bef24ee2d73afdab70a9fa70d7fc978f2354d"
+    },
+    "customer_intelligence/customers_with_multiple_active_contracts": {
+      "outputs": {
+        "customer_intelligence/customers_with_multiple_active_contracts.csv": {
+          "rows": 492,
+          "sha256": "19bdbfc28d55adca7e324ade7a082b5f08a6f2df3b2d77ac94d533fa345656cd"
+        }
+      },
+      "sql": "sql/analysis/customer_intelligence/customers_with_multiple_active_contracts.sql",
+      "sql_sha256": "a6bdc83a52dac76d3ac64b21e8156ce8e20b5f7b4bdc7ed607a30a8a5b6ca19d"
+    },
+    "customer_intelligence/customers_without_contracts": {
+      "outputs": {
+        "customer_intelligence/customers_without_contracts.csv": {
+          "rows": 184,
+          "sha256": "51c64a8cb338fcb050c0f920d2e4770677586554e32de145e19d69427959ee02"
+        }
+      },
+      "sql": "sql/analysis/customer_intelligence/customers_without_contracts.sql",
+      "sql_sha256": "8522a918d86087f6ba71add91f12a2670c0c220343de63dd6fa6418eddff6209"
+    },
+    "customer_intelligence/recent_customer_registrations": {
+      "outputs": {
+        "customer_intelligence/recent_customer_registrations.csv": {
+          "rows": 16,
+          "sha256": "723bc12e85e6c9a26d389ae6f2c70ffeb99cbf8c6be198ef96b33cf71ea8f74e"
+        }
+      },
+      "sql": "sql/analysis/customer_intelligence/recent_customer_registrations.sql",
+      "sql_sha256": "399482855ceddae77669fcd90ceb3154ea3f1e27a1a33663b130b8892e6d32c9"
+    },
+    "financial_risk/late_payment_behavior": {
+      "outputs": {
+        "financial_risk/late_payment_count.csv": {
+          "rows": 1,
+          "sha256": "4ca53a138d73eeb15087a3f1e54c7ade5ef3b44d4a9d6da220e6cc23f3a42f4f"
+        },
+        "financial_risk/late_payment_detail.csv": {
+          "rows": 7107,
+          "sha256": "49a510e8a24ed799e3f562c99bc80ee640a92c99577fac0b1178c7ea7bf08f3a"
+        },
+        "financial_risk/mean_late_payment_days.csv": {
+          "rows": 1,
+          "sha256": "119a4512a9be74bee512868b2e7acb0e2a8f9ab6dbfefce5cc9a800944c317e2"
+        }
+      },
+      "sql": "sql/analysis/financial_risk/late_payment_behavior.sql",
+      "sql_sha256": "eb394d0a4374bc258f016deaa75bd097c6a424a7ece8b1a4b95f537619d7abd0"
+    },
+    "financial_risk/overdue_receivables_by_customer": {
+      "outputs": {
+        "financial_risk/overdue_receivables_by_customer.csv": {
+          "rows": 660,
+          "sha256": "555a15c3caed0f49ae51cb13ca4d0106eb45fd4b41bbc7197031f3c046e22343"
+        }
+      },
+      "sql": "sql/analysis/financial_risk/overdue_receivables_by_customer.sql",
+      "sql_sha256": "72e924a5147c110681686c09c28bbf61250c9d85a5f40c46554d4715cf088c45"
+    },
+    "financial_risk/overdue_share_by_billed_amount": {
+      "outputs": {
+        "financial_risk/overdue_share_by_billed_amount.csv": {
+          "rows": 1,
+          "sha256": "92b7b27eaa85dee1b81d348e636655e80fe87b30ffb8f6389769562064c62f92"
+        }
+      },
+      "sql": "sql/analysis/financial_risk/overdue_share_by_billed_amount.sql",
+      "sql_sha256": "5f980b1ceef768aa6d28c7835016d0de18c6bdf48729f1adf982c017411ed311"
+    },
+    "operational_economics/active_server_capacity": {
+      "outputs": {
+        "operational_economics/active_server_capacity.csv": {
+          "rows": 1,
+          "sha256": "03df643b6af1abec963a1b645f0c60615b43ea44231634823f38bb020c9693ee"
+        }
+      },
+      "sql": "sql/analysis/operational_economics/active_server_capacity.sql",
+      "sql_sha256": "275f84be3e28c80642d5aef624a7cf5a9862f6dc445f8cb927440efafdebe42f"
+    },
+    "operational_economics/monthly_contracted_revenue_and_estimated_cost": {
+      "outputs": {
+        "operational_economics/contract_cost_exploration_2026.csv": {
+          "rows": 10,
+          "sha256": "ea85936c2819f034171d3e26e955d9223436b4119ef687c7bedfac99ae1d3b48"
+        },
+        "operational_economics/monthly_contracted_revenue_and_estimated_cost.csv": {
+          "rows": 1,
+          "sha256": "e977339cfbf35c1146071f6bf7944450ff9de12743e355ba4b7c38b36ed5abdd"
+        }
+      },
+      "sql": "sql/analysis/operational_economics/monthly_contracted_revenue_and_estimated_cost.sql",
+      "sql_sha256": "ac9d491f041ec09ef8f9fa08d886a7eea094855a0648d4eb7b83bbcbbbe5f719"
+    },
+    "revenue_analytics/cash_receipts_by_customer_sector": {
+      "outputs": {
+        "revenue_analytics/cash_receipts_by_customer_sector.csv": {
+          "rows": 8,
+          "sha256": "84fa47e93f346dae2d5f3edcb38644c2cbf4d777d21b823902d2126bb9b10040"
+        }
+      },
+      "sql": "sql/analysis/revenue_analytics/cash_receipts_by_customer_sector.sql",
+      "sql_sha256": "68a8f43554ead25df1a4978a2735bee5fe1850067d529069dbb153280e58303e"
+    },
+    "revenue_analytics/cash_receipts_by_service_category": {
+      "outputs": {
+        "revenue_analytics/cash_receipts_by_service_category.csv": {
+          "rows": 4,
+          "sha256": "00981e1223b1655797bb17147af377a72c8b00a9ac00ebdbe63cd99cdca3f75a"
+        }
+      },
+      "sql": "sql/analysis/revenue_analytics/cash_receipts_by_service_category.sql",
+      "sql_sha256": "2e3cfd4897380e846906951193f6181cc338ea8a3b82cd7a01a038a9c813c983"
+    },
+    "revenue_analytics/customers_with_above_average_cash_receipts": {
+      "outputs": {
+        "revenue_analytics/customers_with_above_average_cash_receipts.csv": {
+          "rows": 310,
+          "sha256": "631abf432391a9ca3825826dc63e39a3c3b159d6d24849f4dbd622f4b9bd2cc1"
+        }
+      },
+      "sql": "sql/analysis/revenue_analytics/customers_with_above_average_cash_receipts.sql",
+      "sql_sha256": "644e92362e77b31abf8790eeeabea1ab1c748aacf77ebe0d6232973d483d2d89"
+    },
+    "revenue_analytics/monthly_cash_receipts": {
+      "outputs": {
+        "revenue_analytics/monthly_cash_receipts.csv": {
+          "rows": 36,
+          "sha256": "5b0deeacfde73135aeff99ff1d90a43616bd338e1a812eb1ca0e1a69b322bbb6"
+        }
+      },
+      "sql": "sql/analysis/revenue_analytics/monthly_cash_receipts.sql",
+      "sql_sha256": "f621e9c5f15d57c57b1500df7bf0b16404656842e9d2e0be77d10e47ee50e84e"
+    },
+    "revenue_analytics/monthly_cash_receipts_change": {
+      "outputs": {
+        "revenue_analytics/monthly_cash_receipts_change.csv": {
+          "rows": 36,
+          "sha256": "a0aa41ae96b431a0e3687f9f1f54ba49d1dbd9584377bc9e0c3f3f92a2dc20cb"
+        }
+      },
+      "sql": "sql/analysis/revenue_analytics/monthly_cash_receipts_change.sql",
+      "sql_sha256": "834fc19a9bd3bf015a1df0b48ee60043664906d5bf9aa4d1fed0deadcde6c308"
+    },
+    "revenue_analytics/top_customers_by_cash_receipts": {
+      "outputs": {
+        "revenue_analytics/top_customer_revenue_amounts_and_shares.csv": {
+          "rows": 10,
+          "sha256": "a79eff5c7b3dc9d00e761f6aa40ba47789498cce70f590746c5011a42f8439e3"
+        },
+        "revenue_analytics/top_customer_revenue_shares.csv": {
+          "rows": 10,
+          "sha256": "4800431fb3326de1c0481c315291d998740aea33d137beef24155672fe63d34f"
+        }
+      },
+      "sql": "sql/analysis/revenue_analytics/top_customers_by_cash_receipts.sql",
+      "sql_sha256": "f7a158cc29a7d1b0801a5249aeafed8fadc5623dc07482c3ba34b341d84a95f2"
+    },
+    "revenue_analytics/top_five_customer_revenue_concentration": {
+      "outputs": {
+        "revenue_analytics/top_five_customer_revenue_concentration.csv": {
+          "rows": 1,
+          "sha256": "7b0aa97b39c88a79f455a0987351edb0f4fcfa036a1a8a56f154fd675fc11d91"
+        },
+        "revenue_analytics/top_five_customer_revenue_shares.csv": {
+          "rows": 5,
+          "sha256": "a9ccf56462d3309ffd4cf123bb784f0135dd37d0ee7b487e87e2a5cfd8c4e44f"
+        }
+      },
+      "sql": "sql/analysis/revenue_analytics/top_five_customer_revenue_concentration.sql",
+      "sql_sha256": "b41672b6160df0b0bee53acb8e45eb9c183261b738c981951c4cac6d85b57b6c"
+    }
+  }
+}
