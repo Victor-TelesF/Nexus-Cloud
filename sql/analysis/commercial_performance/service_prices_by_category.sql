@@ -5,5 +5,5 @@ MIN(preco_mensal) AS "Menor Preço",
 MAX(preco_mensal) AS "Maior Preço"
 FROM nexus.servico 
 GROUP BY Categoria
-ORDER BY "Preço Médio"
+ORDER BY "Preço Médio", categoria
 LIMIT 20;

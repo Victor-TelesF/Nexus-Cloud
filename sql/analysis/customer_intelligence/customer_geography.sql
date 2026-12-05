@@ -6,5 +6,5 @@
 SELECT estado, COUNT(id) AS clientes 
 FROM nexus.clientes
 GROUP BY estado
-ORDER BY clientes DESC
+ORDER BY clientes DESC, estado
 limit 20;

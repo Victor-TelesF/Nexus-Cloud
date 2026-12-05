@@ -12,4 +12,4 @@ ON contrato.id_cliente = cliente.id
 INNER JOIN nexus.servico servico
 ON servico.id = contrato.id_servico
 WHERE contrato.status = 'ativo'
-ORDER BY "Valor Mensal" DESC; 
+ORDER BY "Valor Mensal" DESC, contrato.id;

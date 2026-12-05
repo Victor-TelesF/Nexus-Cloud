@@ -5,4 +5,4 @@ FROM nexus.clientes cliente
 WHERE NOT EXISTS (
     SELECT id_cliente FROM nexus.contratos contrato 
     WHERE contrato.id_cliente = cliente.id)
-ORDER BY "Nome Empresa" ASC;
+ORDER BY "Nome Empresa" ASC, cliente.id;

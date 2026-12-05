@@ -7,4 +7,4 @@ JOIN nexus.contratos contrato ON contrato.id_cliente = cliente.id
 JOIN nexus.pagamentos pagamento ON pagamento.id_contrato = contrato.id
 WHERE pagamento.status = 'pago'
 GROUP BY cliente.setor
-ORDER BY receita_recebida DESC;
+ORDER BY receita_recebida DESC, cliente.setor;

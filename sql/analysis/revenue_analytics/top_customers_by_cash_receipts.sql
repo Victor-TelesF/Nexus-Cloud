@@ -12,7 +12,7 @@ JOIN nexus.pagamentos p ON a.id = p.id_contrato
 WHERE p.status = 'pago' AND p.data_pagamento IS NOT NULL
 GROUP BY c.nome_empresa, c.id
 ORDER BY 
-    ((SUM(p.valor) / SUM(SUM(p.valor)) OVER()) * 100) DESC
+    ((SUM(p.valor) / SUM(SUM(p.valor)) OVER()) * 100) DESC, c.id
 LIMIT 10;
 
 
@@ -25,5 +25,5 @@ JOIN nexus.contratos a ON a.id_cliente = c.id
 JOIN nexus.pagamentos p ON a.id = p.id_contrato
 WHERE p.status = 'pago' AND p.data_pagamento IS NOT NULL
 GROUP BY c.nome_empresa, c.id
-ORDER BY ((SUM(p.valor) / SUM(SUM(p.valor)) OVER()) * 100) DESC
+ORDER BY ((SUM(p.valor) / SUM(SUM(p.valor)) OVER()) * 100) DESC, c.id
 LIMIT 10;

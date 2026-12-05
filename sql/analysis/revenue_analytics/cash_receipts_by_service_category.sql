@@ -20,5 +20,5 @@ SELECT categoria,
 receita_categoria AS receita_por_categoria, 
 ROUND((receita_categoria / receita_total_geral) * 100, 2) AS percentual
 FROM resumo_receita
-ORDER BY (receita_categoria / receita_total_geral) DESC;
+ORDER BY (receita_categoria / receita_total_geral) DESC, categoria;
 

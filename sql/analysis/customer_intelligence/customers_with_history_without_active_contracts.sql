@@ -11,5 +11,5 @@ WHERE NOT EXISTS (
     WHERE a2.id_cliente = c.id AND a2.status = 'ativo'
 )
 GROUP BY c.nome_empresa, c.id
-ORDER BY "Número de contratos" DESC
+ORDER BY "Número de contratos" DESC, c.id
 LIMIT 50;

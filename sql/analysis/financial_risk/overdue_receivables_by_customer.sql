@@ -10,4 +10,4 @@ JOIN nexus.contratos a ON c.id = a.id_cliente
 JOIN nexus.pagamentos p ON p.id_contrato = a.id
 WHERE p.status = 'atrasado'
 GROUP BY c.id, nome_empresa
-ORDER BY cobranças_atrasadas DESC;
+ORDER BY cobranças_atrasadas DESC, valor_total DESC, c.id;

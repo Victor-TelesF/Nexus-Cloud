@@ -14,7 +14,8 @@ SELECT id AS id_pagamento, id_contrato, data_vencimento, data_pagamento,
 (data_pagamento - data_vencimento) AS dias_atrasados
 FROM nexus.pagamentos
 WHERE data_pagamento > data_vencimento
-GROUP BY id;
+GROUP BY id
+ORDER BY id;
 
 --média dos dias de cobranças pagas atrasadas
 WITH tabela_dias_atrasados AS(

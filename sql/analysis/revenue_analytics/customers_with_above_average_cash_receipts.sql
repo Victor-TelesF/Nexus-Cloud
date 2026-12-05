@@ -28,4 +28,4 @@ SELECT r.id, r.nome_empresa, r.receita_total
 FROM receita_cliente r
 CROSS JOIN media_geral m
 WHERE r.receita_total > m.media
-ORDER BY r.receita_total DESC;
+ORDER BY r.receita_total DESC, r.id;
