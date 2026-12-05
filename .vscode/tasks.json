@@ -13,7 +13,7 @@
       "label": "Nexus: iniciar Streamlit",
       "type": "process",
       "command": "uv",
-      "args": ["run", "--locked", "python", "-m", "streamlit", "run", "dashboards/app.py"],
+      "args": ["run", "--locked", "python", "-m", "streamlit", "run", "dashboards/app.py", "--server.address", "127.0.0.1"],
       "options": {
         "cwd": "${workspaceFolder}",
         "env": { "PYTHONPATH": "${workspaceFolder}" }
