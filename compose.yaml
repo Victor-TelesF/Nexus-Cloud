@@ -24,6 +24,9 @@ services:
       context: .
       dockerfile: seeds/Dockerfile
     restart: "no"
+    # Semente e data-base fixas: um banco recriado em qualquer dia gera os mesmos dados que
+    # sustentam os CSVs de reports/datasets. Mudar a data-base exige regenerar os CSVs.
+    command: ["python", "seeds/seed.py", "--init-schema", "--if-empty", "--seed", "42", "--as-of", "2026-10-28"]
     depends_on:
       db:
         condition: service_healthy
