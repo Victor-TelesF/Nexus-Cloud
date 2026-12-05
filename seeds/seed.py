@@ -5,6 +5,7 @@ Uso local: uv run --env-file .env python seeds/seed.py --init-schema.
 A conexão utiliza DATABASE_URL, PG* ou POSTGRES_* do Compose.
 --init-schema cria o modelo somente quando o schema nexus está vazio ou ausente.
 Registros existentes nunca são sobrescritos, nem sequências reiniciadas.
+A data-base da carga fica disponível no banco como nexus.data_base().
 """
 
 from __future__ import annotations
@@ -80,6 +81,18 @@ def initialize_schema(conn):
     model = MODEL_PATH.read_text(encoding='utf-8')
     conn.execute('CREATE SCHEMA IF NOT EXISTS nexus')
     conn.execute(model, prepare=False)
+
+
+def publish_data_base(conn, today):
+    """Grava a data-base no banco como nexus.data_base().
+
+    As consultas usam essa função no lugar de CURRENT_DATE, e a exportação dos CSVs
+    registra a data-base no manifesto. É uma função, e não uma tabela, porque o
+    schema nexus só pode conter as tabelas do modelo (ver inspect).
+    """
+    body = f"SELECT DATE '{today.isoformat()}'"
+    conn.execute(sql.SQL('CREATE OR REPLACE FUNCTION nexus.data_base() RETURNS date '
+                         'LANGUAGE sql IMMUTABLE PARALLEL SAFE AS {}').format(sql.Literal(body)))
 
 
 def digest(value):
@@ -508,6 +521,7 @@ def main(argv=None):
                 if not args.dry_run:
                     write_state(path, state)
                 inserted = load(conn, rows)
+                publish_data_base(conn, today)
                 if args.dry_run:
                     conn.rollback()
                     inserted = {t: 0 for t in COUNTS}

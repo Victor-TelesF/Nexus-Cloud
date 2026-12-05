@@ -100,6 +100,14 @@ class LoadTests(unittest.TestCase):
         self.assertEqual(code, 0, errors)
         self.assertEqual(self.snapshot(), before)
 
+    def test_load_publishes_the_data_base_and_dry_run_does_not(self):
+        code, _, errors = self.run_seed('--init-schema', '--dry-run', '--as-of', '2026-10-28')
+        self.assertEqual(code, 0, errors)
+        code, _, errors = self.run_seed('--init-schema', '--as-of', '2026-10-28')
+        self.assertEqual(code, 0, errors)
+        with psycopg.connect(self.dsn) as conn:
+            self.assertEqual(conn.execute('SELECT nexus.data_base()').fetchone()[0].isoformat(), '2026-10-28')
+
     def test_partially_populated_database_is_preserved(self):
         with psycopg.connect(self.dsn) as conn:
             seed.initialize_schema(conn)
