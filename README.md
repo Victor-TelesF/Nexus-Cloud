@@ -28,7 +28,7 @@ Estudo de caso de análise de dados e SQL (PostgreSQL 17) sobre uma provedora fi
 ## Como executar
 
 1. Copie `.env.example` para `.env` e ajuste a senha do banco.
-2. Suba o PostgreSQL e execute a carga inicial (preserva volumes existentes; para reproduzir uma data-base em banco vazio, passe `--seed 42 --as-of 2026-10-28` ao `seed.py`):
+2. Suba o PostgreSQL e execute a carga inicial. O Compose fixa `--seed 42 --as-of 2026-10-28`, então um banco recriado em qualquer dia gera os mesmos dados que sustentam os CSVs. A carga preserva volumes existentes; para recriar o banco do zero, use antes `docker compose down -v`:
 
 ```bash
 docker compose up -d --build
@@ -47,6 +47,17 @@ uv sync --locked
 uv run --locked python -m streamlit run dashboards/app.py
 uv run --locked python -m unittest discover -s tests
 ```
+
+### Dados e CSVs
+
+As consultas de `sql/analysis` não usam `CURRENT_DATE`: elas leem a data-base da carga em `nexus.data_base()`, função criada pelo `seed.py`. Os CSVs de `reports/datasets` são derivados do banco e das consultas por um script, e `reports/datasets/manifest.json` registra a data-base, o hash de cada consulta e o hash de cada CSV.
+
+```bash
+uv run --locked --env-file .env python -m scripts.export_datasets --check   # compara sem gravar; sai com 1 se divergir
+uv run --locked --env-file .env python -m scripts.export_datasets           # regenera os CSVs e o manifesto
+```
+
+A exportação se recusa a gravar quando a data-base do banco difere da do manifesto. Para adotar outra data-base de propósito, altere `--as-of` no `compose.yaml`, recrie o banco e rode a exportação com `--update-reference`. Se o `--check` apontar que o SQL mudou, regenere os CSVs e revise o diff antes de commitar.
 
 > Conexão local padrão no host: `127.0.0.1:5500` (configurável via `POSTGRES_PORT` no `.env`).
 
