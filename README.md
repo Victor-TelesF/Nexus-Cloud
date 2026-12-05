@@ -13,7 +13,7 @@ Estudo de caso de análise de dados e SQL (PostgreSQL 17) sobre uma provedora fi
 - [seeds/seed.py](seeds/seed.py) — gerador e carga da base sintética
 - [reports/datasets/](reports/datasets/) — CSVs exportados das consultas
 - [notebooks/](notebooks/) — análises exploratórias e visualizações em Jupyter
-- [dashboards/app.py](dashboards/app.py) — aplicação Streamlit (em construção)
+- [dashboards/app.py](dashboards/app.py) — dashboard interativo em Streamlit (lê os CSVs de `reports/datasets`)
 - [tests/](tests/) — testes automatizados
 
 ## Modelo de dados
@@ -44,9 +44,32 @@ uv sync --locked
 4. Execute o dashboard ou os testes:
 
 ```bash
-uv run --locked python -m streamlit run dashboards/app.py
+uv run --locked python -m streamlit run dashboards/app.py --server.address 127.0.0.1
 uv run --locked python -m unittest discover -s tests
 ```
+
+### Dashboard
+
+O dashboard lê somente os CSVs de `reports/datasets`, então não precisa do PostgreSQL no ar nem do `.env`. O `--server.address 127.0.0.1` mantém o servidor local acessível só a partir da sua máquina. Ele tem seis seções, uma por notebook ou domínio de análise:
+
+| Seção | O que mostra |
+| --- | --- |
+| Visão geral | Indicadores principais, receita mensal e mix por categoria |
+| Receita | Evolução mensal (escala linear ou log), fases de crescimento, categorias (valor ou participação), setores e concentração em clientes |
+| Contratações e portfólio | Contratações × novos cadastros, serviços mais contratados, preços por categoria e carteira ativa |
+| Clientes | Segmentação por estado e setor (barras, dispersão e mapa de calor) e listas de relacionamento para baixar |
+| Risco financeiro | Concentração do saldo atrasado, clientes prioritários para cobrança (percentil ajustável) e distribuição dos atrasos |
+| Operação e margem | Capacidade de servidores, receita contratada, custo e margem estimados |
+
+A barra lateral filtra o período das séries mensais e permite excluir o mês parcial (out/2026, com dados só até a data-base).
+
+#### Dashboard online
+
+<!-- Depois de publicar no Streamlit Community Cloud, descomente a linha abaixo e troque a URL pela do seu app:
+**[Abrir o dashboard interativo →](https://SEU-APP.streamlit.app)**
+-->
+
+Para publicar no [Streamlit Community Cloud](https://share.streamlit.io) (gratuito): crie um app apontando para este repositório, branch `main`, arquivo principal `dashboards/app.py` e Python 3.13. Como o app lê só os CSVs versionados, não precisa de banco nem de variáveis de ambiente. Se mudar as consultas, regenere os CSVs (veja *Dados e CSVs*) e faça commit deles, pois é o que o app publicado exibe.
 
 ### Dados e CSVs
 
@@ -82,4 +105,3 @@ PostgreSQL 17, Docker Compose, Python 3.13 com `uv`, pandas, Matplotlib, seaborn
 - A receita mensal contratada usa preços atuais de catálogo e o status administrativo dos contratos.
 - O saldo atrasado reflete o estado exportado da base, enquanto a receita recebida usa a data do pagamento.
 - Custos históricos e utilização real de infraestrutura não existem na base; o custo é estimado.
-- O dashboard Streamlit ainda está em construção.
