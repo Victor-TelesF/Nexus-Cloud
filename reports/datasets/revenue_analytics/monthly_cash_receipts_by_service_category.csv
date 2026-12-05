@@ -1,0 +1,145 @@
+ano,mes,categoria,valor_total
+2023,11,Armazenamento,1072.57
+2023,11,Banco de dados,4815.02
+2023,11,Computação,3380.39
+2023,11,Hospedagem,2500.64
+2023,12,Armazenamento,2330.81
+2023,12,Banco de dados,4864.99
+2023,12,Computação,2402.72
+2023,12,Hospedagem,5513.89
+2024,1,Armazenamento,2757.92
+2024,1,Banco de dados,14302.78
+2024,1,Computação,6514.62
+2024,1,Hospedagem,5227.54
+2024,2,Armazenamento,1800.59
+2024,2,Banco de dados,17970.57
+2024,2,Computação,5627.29
+2024,2,Hospedagem,5817.47
+2024,3,Armazenamento,3107.55
+2024,3,Banco de dados,18351.28
+2024,3,Computação,6137.02
+2024,3,Hospedagem,8088.04
+2024,4,Armazenamento,3816.55
+2024,4,Banco de dados,14177.78
+2024,4,Computação,7325.46
+2024,4,Hospedagem,11076.95
+2024,5,Armazenamento,4924.26
+2024,5,Banco de dados,22262.41
+2024,5,Computação,11881.18
+2024,5,Hospedagem,13184.78
+2024,6,Armazenamento,3790.56
+2024,6,Banco de dados,23073.89
+2024,6,Computação,14130.49
+2024,6,Hospedagem,13417.50
+2024,7,Armazenamento,3620.47
+2024,7,Banco de dados,29335.28
+2024,7,Computação,13737.48
+2024,7,Hospedagem,15829.35
+2024,8,Armazenamento,4637.46
+2024,8,Banco de dados,32015.32
+2024,8,Computação,14378.05
+2024,8,Hospedagem,17226.86
+2024,9,Armazenamento,4805.51
+2024,9,Banco de dados,29018.59
+2024,9,Computação,9525.76
+2024,9,Hospedagem,16762.89
+2024,10,Armazenamento,4933.50
+2024,10,Banco de dados,39840.00
+2024,10,Computação,11092.87
+2024,10,Hospedagem,18204.69
+2024,11,Armazenamento,4419.19
+2024,11,Banco de dados,32582.89
+2024,11,Computação,11833.51
+2024,11,Hospedagem,17371.52
+2024,12,Armazenamento,5362.46
+2024,12,Banco de dados,46911.19
+2024,12,Computação,14952.39
+2024,12,Hospedagem,22349.63
+2025,1,Armazenamento,6449.13
+2025,1,Banco de dados,47666.44
+2025,1,Computação,9914.88
+2025,1,Hospedagem,20941.44
+2025,2,Armazenamento,5384.50
+2025,2,Banco de dados,51338.83
+2025,2,Computação,16709.91
+2025,2,Hospedagem,20266.15
+2025,3,Armazenamento,7006.24
+2025,3,Banco de dados,47761.95
+2025,3,Computação,9177.42
+2025,3,Hospedagem,28409.56
+2025,4,Armazenamento,5961.85
+2025,4,Banco de dados,60578.90
+2025,4,Computação,14336.24
+2025,4,Hospedagem,33563.17
+2025,5,Armazenamento,8294.79
+2025,5,Banco de dados,58649.00
+2025,5,Computação,9158.86
+2025,5,Hospedagem,27444.35
+2025,6,Armazenamento,6887.43
+2025,6,Banco de dados,56919.53
+2025,6,Computação,9700.89
+2025,6,Hospedagem,33081.73
+2025,7,Armazenamento,6428.68
+2025,7,Banco de dados,46630.92
+2025,7,Computação,17421.57
+2025,7,Hospedagem,35156.37
+2025,8,Armazenamento,9175.86
+2025,8,Banco de dados,48099.88
+2025,8,Computação,13187.56
+2025,8,Hospedagem,34003.75
+2025,9,Armazenamento,9871.39
+2025,9,Banco de dados,59168.45
+2025,9,Computação,18903.57
+2025,9,Hospedagem,35082.20
+2025,10,Armazenamento,12088.06
+2025,10,Banco de dados,66454.74
+2025,10,Computação,18509.15
+2025,10,Hospedagem,43127.91
+2025,11,Armazenamento,11333.30
+2025,11,Banco de dados,70766.69
+2025,11,Computação,27710.85
+2025,11,Hospedagem,39711.49
+2025,12,Armazenamento,13871.17
+2025,12,Banco de dados,88482.02
+2025,12,Computação,28251.98
+2025,12,Hospedagem,51395.82
+2026,1,Armazenamento,19099.84
+2026,1,Banco de dados,97743.81
+2026,1,Computação,25418.29
+2026,1,Hospedagem,65683.83
+2026,2,Armazenamento,19256.72
+2026,2,Banco de dados,114296.90
+2026,2,Computação,42144.99
+2026,2,Hospedagem,71519.89
+2026,3,Armazenamento,22315.26
+2026,3,Banco de dados,134851.00
+2026,3,Computação,60120.53
+2026,3,Hospedagem,86207.36
+2026,4,Armazenamento,25695.98
+2026,4,Banco de dados,159236.65
+2026,4,Computação,64121.87
+2026,4,Hospedagem,97632.19
+2026,5,Armazenamento,36885.79
+2026,5,Banco de dados,157933.11
+2026,5,Computação,58758.88
+2026,5,Hospedagem,122280.22
+2026,6,Armazenamento,37201.13
+2026,6,Banco de dados,234113.49
+2026,6,Computação,86008.27
+2026,6,Hospedagem,140591.13
+2026,7,Armazenamento,45004.52
+2026,7,Banco de dados,260287.56
+2026,7,Computação,90741.60
+2026,7,Hospedagem,168035.40
+2026,8,Armazenamento,53236.36
+2026,8,Banco de dados,293874.79
+2026,8,Computação,120650.39
+2026,8,Hospedagem,202976.43
+2026,9,Armazenamento,59150.36
+2026,9,Banco de dados,346523.56
+2026,9,Computação,125838.40
+2026,9,Hospedagem,234990.31
+2026,10,Armazenamento,63940.61
+2026,10,Banco de dados,365290.71
+2026,10,Computação,116779.89
+2026,10,Hospedagem,245336.10

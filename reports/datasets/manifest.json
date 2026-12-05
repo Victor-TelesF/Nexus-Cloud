@@ -91,6 +91,16 @@
       "sql": "sql/analysis/customer_intelligence/customer_geography.sql",
       "sql_sha256": "c1944e234296de701927d856f102dab6c1cc3a321900a6ba0fc5b3510f3bc215"
     },
+    "customer_intelligence/customer_segmentation_by_state_and_sector": {
+      "outputs": {
+        "customer_intelligence/customer_segmentation_by_state_and_sector.csv": {
+          "rows": 86,
+          "sha256": "bb0bfb09c4b6046fa393907179c220aa8b0a4643ce6c3700931abb24e9cfc884"
+        }
+      },
+      "sql": "sql/analysis/customer_intelligence/customer_segmentation_by_state_and_sector.sql",
+      "sql_sha256": "ddcebbd698340873d77d35414036d1bd8d81a9f1905c8af259c7aaef61e97df1"
+    },
     "customer_intelligence/customers_with_history_without_active_contracts": {
       "outputs": {
         "customer_intelligence/customers_with_history_without_active_contracts.csv": {
@@ -120,6 +130,16 @@
       },
       "sql": "sql/analysis/customer_intelligence/customers_without_contracts.sql",
       "sql_sha256": "8522a918d86087f6ba71add91f12a2670c0c220343de63dd6fa6418eddff6209"
+    },
+    "customer_intelligence/monthly_customer_registrations": {
+      "outputs": {
+        "customer_intelligence/monthly_customer_registrations.csv": {
+          "rows": 37,
+          "sha256": "8f62db6ca7f84a5ddef98fe135e41dde0806249d391b40b17623a3bc28bc474c"
+        }
+      },
+      "sql": "sql/analysis/customer_intelligence/monthly_customer_registrations.sql",
+      "sql_sha256": "9f863343a7bfb4af849b984205188bca2d081939c84dbe4476e351d6b549fbab"
     },
     "customer_intelligence/recent_customer_registrations": {
       "outputs": {
@@ -232,6 +252,16 @@
       },
       "sql": "sql/analysis/revenue_analytics/monthly_cash_receipts.sql",
       "sql_sha256": "f621e9c5f15d57c57b1500df7bf0b16404656842e9d2e0be77d10e47ee50e84e"
+    },
+    "revenue_analytics/monthly_cash_receipts_by_service_category": {
+      "outputs": {
+        "revenue_analytics/monthly_cash_receipts_by_service_category.csv": {
+          "rows": 144,
+          "sha256": "37f3d85f6572ca0a2be4c0d3354ed942178356a8c7dfbeb7d638adf5f832cbf1"
+        }
+      },
+      "sql": "sql/analysis/revenue_analytics/monthly_cash_receipts_by_service_category.sql",
+      "sql_sha256": "56e72acace59ef11dd158257c86d8f1f21b2f1c7ad4bb5943060fbbf8c13602c"
     },
     "revenue_analytics/monthly_cash_receipts_change": {
       "outputs": {
