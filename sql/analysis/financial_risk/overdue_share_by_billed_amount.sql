@@ -1,5 +1,4 @@
--- 17 · Taxa de inadimplência
--- Fonte: docs/business_questions.md#d17
+-- Taxa de inadimplência
 --
 -- Qual percentual do valor total das cobranças registradas corresponde às cobranças atualmente
 -- classificadas como atrasadas?

@@ -1,5 +1,4 @@
--- 21 · Cancelamentos
--- Fonte: docs/business_questions.md#d21
+-- Cancelamentos
 --
 -- Qual percentual do total de contratos registrados possui status cancelado? Apresente também a
 -- quantidade absoluta.

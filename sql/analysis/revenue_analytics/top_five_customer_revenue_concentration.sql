@@ -1,5 +1,4 @@
--- 19 · Concentração de receita
--- Fonte: docs/business_questions.md#d19
+-- Concentração de receita
 --
 -- Qual percentual de toda a receita recebida foi gerado individualmente pelos cinco maiores
 -- clientes?

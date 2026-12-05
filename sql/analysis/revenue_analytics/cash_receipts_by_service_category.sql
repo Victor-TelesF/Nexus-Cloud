@@ -1,5 +1,4 @@
--- 16 · Receita por categoria
--- Fonte: docs/business_questions.md#d16
+-- Receita por categoria
 --
 -- Qual categoria de serviços gerou a maior receita recebida durante o histórico disponível?
 

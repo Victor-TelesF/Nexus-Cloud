@@ -1,5 +1,4 @@
--- 14 · Clientes inadimplentes
--- Fonte: docs/business_questions.md#d14
+-- Clientes inadimplentes
 --
 -- Quais clientes possuem cobranças registradas como atrasadas? Apresente a quantidade de cobranças
 -- e o valor total em aberto por cliente.

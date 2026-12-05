@@ -1,5 +1,4 @@
--- 23 · Desempenho por setor
--- Fonte: docs/business_questions.md#d23
+-- Desempenho por setor
 --
 -- Quais setores econômicos dos clientes geraram mais receita para a Nexus Cloud?
 SELECT cliente.setor, SUM(pagamento.valor) AS receita_recebida

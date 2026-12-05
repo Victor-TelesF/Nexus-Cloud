@@ -1,5 +1,4 @@
--- 22 · Crescimento da receita
--- Fonte: docs/business_questions.md#d22
+-- Crescimento da receita
 --
 -- Como evoluiu a receita efetivamente recebida ao longo dos meses? Calcule a variação percentual
 -- de cada mês em relação ao anterior.

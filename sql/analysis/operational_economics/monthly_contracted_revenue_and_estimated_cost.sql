@@ -1,5 +1,4 @@
--- 18 · Receita e custos operacionais
--- Fonte: docs/business_questions.md#d18
+-- Receita e custos operacionais
 --
 -- Qual é a receita mensal contratada pelos contratos administrativamente ativos e qual seria o
 -- custo mensal estimado de fornecimento desses serviços? Calcule também a diferença entre os

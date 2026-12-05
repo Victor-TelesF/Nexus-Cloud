@@ -1,5 +1,4 @@
--- 25 · Clientes acima da média
--- Fonte: docs/business_questions.md#d25
+-- Clientes acima da média
 --
 -- Quais clientes geraram uma receita total superior à média de receita por cliente, considerando
 -- todos os clientes cadastrados, inclusive aqueles sem pagamentos?

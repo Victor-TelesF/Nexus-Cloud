@@ -1,5 +1,4 @@
--- 24 · Atraso nos pagamentos
--- Fonte: docs/business_questions.md#d24
+-- Atraso nos pagamentos
 --
 -- Entre as cobranças que foram pagas depois do vencimento, qual foi a quantidade de dias de atraso
 -- de cada pagamento? Qual é a média de dias de atraso?

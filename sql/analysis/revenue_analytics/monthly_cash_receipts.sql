@@ -1,5 +1,4 @@
--- 13 · Receita mensal recebida
--- Fonte: docs/business_questions.md#d13
+-- Receita mensal recebida
 --
 -- Quanto dinheiro a empresa efetivamente recebeu em cada mês?
 -- Considere a data do pagamento, não a data do vencimento.

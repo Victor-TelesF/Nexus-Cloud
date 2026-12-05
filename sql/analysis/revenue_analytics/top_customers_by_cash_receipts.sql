@@ -1,5 +1,4 @@
--- 15 · Maiores clientes por receita
--- Fonte: docs/business_questions.md#d15
+-- Maiores clientes por receita
 --
 -- Quais são os dez clientes que mais contribuíram para a receita efetivamente recebida pela Nexus
 -- Cloud?
