@@ -4,7 +4,7 @@ import streamlit as st
 
 from .. import data, metrics, plots
 from ..filters import Period
-from ..formatting import formatar_br, percentual, reais, reais_compacto
+from ..formatting import formatar_br, percentual, reais, reais_compacto, reais_md
 
 
 def render(period: Period) -> None:
@@ -64,14 +64,14 @@ def render(period: Period) -> None:
     phases = metrics.revenue_phases(revenue)
     st.subheader("Principais leituras")
     st.markdown(
-        f"- **Receita:** {reais(total_received, 2)} recebidos entre {revenue['data'].min():%m/%Y} e "
+        f"- **Receita:** {reais_md(total_received, 2)} recebidos entre {revenue['data'].min():%m/%Y} e "
         f"{revenue['data'].max():%m/%Y}. "
         f"{' e '.join(top_two['categoria'])} concentram {percentual(top_two['percentual'].sum(), 1)}.\n"
         f"- **Crescimento:** a receita cresceu em três fases, com desaceleração entre out/2024 e set/2025 "
         f"(×{formatar_br(phases.loc[1, 'Multiplicador'], 1)}), depois retomou "
         f"(×{formatar_br(phases.loc[2, 'Multiplicador'], 1)}) sem nenhum mês de queda.\n"
         f"- **Risco:** {percentual(overdue_rate['taxa_inadimplencia'], 2)} do valor cobrado está atrasado "
-        f"({reais(overdue_rate['Total Atrasado'], 2)}), espalhado por muitos clientes.\n"
+        f"({reais_md(overdue_rate['Total Atrasado'], 2)}), espalhado por muitos clientes.\n"
         f"- **Cuidado:** a receita mensal contratada e o custo usam preços de catálogo atuais; "
         f"o mês parcial não deve ser comparado com os anteriores."
     )

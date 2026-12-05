@@ -36,10 +36,10 @@ def render(period: Period, partial_month: pd.Timestamp | None) -> None:
     )
     bars = (
         alt.Chart(change)
-        .mark_bar(cornerRadiusEnd=3)
+        .mark_bar(cornerRadiusEnd=3, size=10)
         .encode(
             x=alt.X("data:T", title=None, axis=alt.Axis(format="%m/%Y", labelAngle=-45)),
-            y=alt.Y("variacao_pct:Q", title="Variação sobre o mês anterior (%)", axis=alt.Axis(format="~s")),
+            y=alt.Y("variacao_pct:Q", title="Variação sobre o mês anterior (%)", axis=plots.axis("~s")),
             color=alt.Color("tipo:N", scale=CHANGE_COLORS),
             tooltip=[alt.Tooltip("_mes:N", title="Mês"), alt.Tooltip("_variacao:N", title="Variação"),
                      alt.Tooltip("tipo:N", title="Leitura")],

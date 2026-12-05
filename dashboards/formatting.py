@@ -14,6 +14,11 @@ def reais(valor: float, casas: int = 0) -> str:
     return f"R$ {formatar_br(valor, casas)}"
 
 
+def reais_md(valor: float, casas: int = 0) -> str:
+    """Como reais(), mas com o cifrão escapado: dois "$" no mesmo parágrafo viram fórmula LaTeX no markdown."""
+    return reais(valor, casas).replace("$", "\\$")
+
+
 def reais_compacto(valor: float) -> str:
     """R$ 6,86 mi, R$ 497,5 mil ou R$ 980."""
     absoluto = abs(valor)

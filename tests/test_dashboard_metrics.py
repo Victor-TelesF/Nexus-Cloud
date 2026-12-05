@@ -5,7 +5,7 @@ import pandas as pd
 
 from dashboards import metrics
 from dashboards.data import read_dataset
-from dashboards.formatting import formatar_br, percentual, reais, reais_compacto, rotulo_mes
+from dashboards.formatting import formatar_br, percentual, reais, reais_compacto, reais_md, rotulo_mes
 
 
 class FormattingTests(unittest.TestCase):
@@ -13,6 +13,11 @@ class FormattingTests(unittest.TestCase):
         self.assertEqual(formatar_br(1234567.891, 2), "1.234.567,89")
         self.assertEqual(reais(8405), "R$ 8.405")
         self.assertEqual(percentual(15.37, 2), "15,37%")
+
+    def test_markdown_currency_escapes_the_dollar_sign(self):
+        # Dois "$" no mesmo parágrafo viram fórmula LaTeX no st.markdown/st.info.
+        self.assertEqual(reais_md(9871), "R\\$ 9.871")
+        self.assertNotIn("$", reais_md(9871).replace("\\$", ""))
 
     def test_compact_currency(self):
         self.assertEqual(reais_compacto(6858603.06), "R$ 6,86 mi")

@@ -4,6 +4,7 @@ from collections.abc import Callable, Sequence
 
 import altair as alt
 import pandas as pd
+import streamlit as st
 
 from .formatting import rotulo_mes
 
@@ -27,6 +28,28 @@ _FORMAT_LOCALE = {
     "grouping": [3],
     "currency": ["R$ ", ""],
 }
+
+
+# Rótulos de eixo no padrão brasileiro: 0.2M -> 0,2 mi, 800k -> 800 mil. O formatLocale do Vega não é aplicado
+# pelo Streamlit, então a troca é feita no rótulo já formatado.
+SI_LABEL_EXPR = "replace(replace(replace(datum.label, '.', ','), 'M', ' mi'), 'k', ' mil')"
+
+
+def axis(format: str | None = None, **options) -> alt.Axis:
+    """Eixo com o formato dado; formatos SI (~s) ganham rótulos em português."""
+    if format == "~s":
+        options["labelExpr"] = SI_LABEL_EXPR
+    return alt.Axis(format=format, **options)
+
+
+def text_color() -> str:
+    """Cor para rótulos de texto dentro dos gráficos: o Vega usa preto, que some no tema escuro."""
+    theme = st.context.theme.get("type")
+    if theme == "dark":
+        return "#efefef"
+    if theme == "light":
+        return "#191919"
+    return "#808080"  # tema desconhecido: cinza médio, legível nos dois fundos
 
 
 def category_scale() -> alt.Scale:
@@ -71,7 +94,7 @@ def time_series(
 
     x = alt.X("data:T", title=None, axis=alt.Axis(format="%m/%Y", labelAngle=-45, tickCount="month" if len(data) < 15 else 8))
     y_scale = alt.Scale(type="log") if log else alt.Scale(zero=True)
-    encode = {"x": x, "y": alt.Y(f"{y}:Q", title=y_title, scale=y_scale, axis=alt.Axis(format=y_format))}
+    encode = {"x": x, "y": alt.Y(f"{y}:Q", title=y_title, scale=y_scale, axis=axis(y_format))}
     if series:
         encode["color"] = alt.Color(f"{series}:N", scale=color_scale or alt.Scale(scheme="tableau10"))
     else:
@@ -106,7 +129,7 @@ def hbar(
     """Barras horizontais ordenadas, com o valor ao fim de cada barra."""
     data = frame.assign(_valor=frame[value].map(formatter))
     y = alt.Y(f"{category}:N", sort=sort if isinstance(sort, str) else list(sort), title=None)
-    x = alt.X(f"{value}:Q", title=value_title, axis=alt.Axis(format=x_format))
+    x = alt.X(f"{value}:Q", title=value_title, axis=axis(x_format))
     tooltip = [alt.Tooltip(f"{category}:N", title=category.replace("_", " ").capitalize()),
                alt.Tooltip("_valor:N", title=value_title), *tooltip_extra]
     base = alt.Chart(data).encode(y=y, x=x, tooltip=tooltip)
@@ -117,6 +140,6 @@ def hbar(
         bars = base.mark_bar(cornerRadiusEnd=4, size=18, color=color)
     layers = [bars]
     if label:
-        layers.append(base.mark_text(align="left", dx=4, fontSize=11).encode(text="_valor:N"))
+        layers.append(base.mark_text(align="left", dx=4, fontSize=11, color=text_color()).encode(text="_valor:N"))
     chart = alt.layer(*layers)
     return finish(chart, height or max(120, 30 * len(data) + 40)).configure_view(stroke=None)

@@ -5,7 +5,7 @@ import pandas as pd
 import streamlit as st
 
 from .. import data, metrics, plots
-from ..formatting import formatar_br, percentual, reais, reais_compacto
+from ..formatting import formatar_br, percentual, reais, reais_compacto, reais_md
 
 PRIORITY_COLORS = alt.Scale(domain=["Demais clientes", "Prioritário"], range=["#c9c9c9", plots.NEGATIVE])
 
@@ -78,14 +78,14 @@ def _concentration(customers: pd.DataFrame) -> None:
             strokeDash=[5, 4], color=plots.NEUTRAL).encode(x="x:Q", y="y:Q")
         points = alt.Chart(marks).mark_circle(size=90, color=plots.NEGATIVE, stroke="white", strokeWidth=2).encode(
             **axes, tooltip=[alt.Tooltip("texto:N", title="Ponto")])
-        text = alt.Chart(marks).mark_text(align="left", dx=10, dy=12, fontSize=11).encode(
+        text = alt.Chart(marks).mark_text(align="left", dx=10, dy=12, fontSize=11, color=plots.text_color()).encode(
             x="pct_clientes:Q", y="pct_saldo_acumulado:Q", text="texto:N")
         st.altair_chart(plots.finish(alt.layer(uniform, line, points, text), 380), width="stretch")
         st.caption("Linha tracejada: distribuição uniforme, em que cada cliente teria a mesma fatia.")
 
     share_10 = customers.loc[customers["pct_clientes"] >= 10, "pct_saldo_acumulado"].iloc[0]
     st.info(
-        f"**Concentração moderada, sem cliente dominante:** o maior saldo é {reais(customers['valor_total'].iloc[0])} "
+        f"**Concentração moderada, sem cliente dominante:** o maior saldo é {reais_md(customers['valor_total'].iloc[0])} "
         f"({percentual(customers['pct_saldo'].iloc[0], 1)} do total), mas 10% da base já responde por "
         f"{percentual(share_10, 1)} do saldo atrasado."
     )
@@ -116,7 +116,7 @@ def _priority(customers: pd.DataFrame) -> None:
     )
     base = alt.Chart(plot).encode(
         x=alt.X("cobranças_atrasadas:Q", title="Quantidade de cobranças atrasadas"),
-        y=alt.Y("valor_total:Q", title="Saldo atrasado (R$)", axis=alt.Axis(format="~s")),
+        y=alt.Y("valor_total:Q", title="Saldo atrasado (R$)", axis=plots.axis("~s")),
     )
     points = base.mark_circle(size=60, opacity=0.8).encode(
         color=alt.Color("grupo:N", scale=PRIORITY_COLORS, sort=["Demais clientes", "Prioritário"]),
@@ -128,7 +128,7 @@ def _priority(customers: pd.DataFrame) -> None:
     )
     st.altair_chart(plots.finish(alt.layer(cuts, points), 380), width="stretch")
     correlation = customers["cobranças_atrasadas"].corr(customers["valor_total"])
-    st.caption(f"Cortes: saldo ≥ {reais(value_cut)} e ≥ {formatar_br(count_cut, 0)} cobranças atrasadas. "
+    st.caption(f"Cortes: saldo ≥ {reais_md(value_cut)} e ≥ {formatar_br(count_cut, 0)} cobranças atrasadas. "
                f"Correlação entre quantidade e saldo: {formatar_br(correlation, 2)}.")
 
     table = priority[["nome_empresa", "cobranças_atrasadas", "valor_total", "pct_saldo"]]

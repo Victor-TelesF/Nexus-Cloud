@@ -6,7 +6,7 @@ import streamlit as st
 
 from .. import data, metrics, plots
 from ..filters import Period
-from ..formatting import formatar_br, percentual, reais, reais_compacto, rotulo_mes
+from ..formatting import formatar_br, percentual, reais, reais_compacto, reais_md, rotulo_mes
 
 
 def render(period: Period) -> None:
@@ -47,7 +47,7 @@ def render(period: Period) -> None:
             table = table[table["servico"].isin(services)]
         if search:
             table = table[table["empresa"].str.contains(search, case=False, na=False)]
-        st.caption(f"{formatar_br(len(table))} contratos · {reais(table['Valor Mensal'].sum(), 2)}/mês")
+        st.caption(f"{formatar_br(len(table))} contratos · {reais_md(table['Valor Mensal'].sum(), 2)}/mês")
         st.dataframe(table, hide_index=True, width="stretch", column_config={
             "empresa": "Empresa", "servico": "Serviço",
             "Valor Mensal": st.column_config.NumberColumn("Valor mensal (R$)", format="localized"),
@@ -136,7 +136,7 @@ def _prices() -> None:
                alt.Tooltip("_media:N", title="Média"), alt.Tooltip("_maximo:N", title="Maior")]
     chart = alt.layer(
         base.mark_rule(strokeWidth=3).encode(
-            x=alt.X("minimo:Q", title="Preço mensal (R$)", axis=alt.Axis(format="~s")), x2="maximo:Q",
+            x=alt.X("minimo:Q", title="Preço mensal (R$)", axis=plots.axis("~s")), x2="maximo:Q",
             color=alt.Color("categoria:N", scale=plots.category_scale(), legend=None), tooltip=tooltip),
         base.mark_circle(size=140, stroke="white", strokeWidth=2).encode(
             x="media:Q", color=alt.Color("categoria:N", scale=plots.category_scale(), legend=None),

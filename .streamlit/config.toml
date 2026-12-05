@@ -4,3 +4,7 @@ runOnSave = true
 
 [browser]
 gatherUsageStats = false
+
+[theme]
+# Azul da paleta dos gráficos; o vermelho padrão do Streamlit se confundiria com "queda" e "prioritário".
+primaryColor = "#257de0"

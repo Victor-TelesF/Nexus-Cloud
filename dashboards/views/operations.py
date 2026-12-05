@@ -45,7 +45,7 @@ def render() -> None:
         .mark_line(strokeWidth=2, point=alt.OverlayMarkDef(size=60, filled=True))
         .encode(
             x=alt.X("data:T", title=None, axis=alt.Axis(format="%m/%Y", tickCount="month")),
-            y=alt.Y("valor:Q", title="R$ por mês", axis=alt.Axis(format="~s")),
+            y=alt.Y("valor:Q", title="R$ por mês", axis=plots.axis("~s")),
             color=alt.Color("serie:N", scale=SERIES_COLORS),
             tooltip=[alt.Tooltip("_mes:N", title="Mês"), alt.Tooltip("serie:N", title="Série"),
                      alt.Tooltip("_valor:N", title="Valor"), alt.Tooltip("_margem:N", title="Margem sobre faturamento")],

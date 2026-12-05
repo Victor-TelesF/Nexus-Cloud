@@ -5,7 +5,7 @@ import pandas as pd
 import streamlit as st
 
 from .. import data, metrics, plots
-from ..formatting import formatar_br, percentual, reais, reais_compacto
+from ..formatting import formatar_br, percentual, reais, reais_compacto, reais_md
 
 MEASURES = {
     "Receita recebida": ("receita_recebida", "Receita recebida (R$)", reais),
@@ -76,7 +76,7 @@ def _scatter(summary: pd.DataFrame, column: str, average: float) -> alt.TopLevel
     )
     base = alt.Chart(data_).encode(
         x=alt.X("quantidade_clientes:Q", title="Clientes com contrato"),
-        y=alt.Y("receita_por_cliente:Q", title="Receita recebida por cliente (R$)", axis=alt.Axis(format="~s"),
+        y=alt.Y("receita_por_cliente:Q", title="Receita recebida por cliente (R$)", axis=plots.axis("~s"),
                 scale=alt.Scale(zero=False)),
         tooltip=[alt.Tooltip(f"{column}:N", title=column.capitalize()),
                  alt.Tooltip("_clientes:N", title="Clientes"),
@@ -84,7 +84,7 @@ def _scatter(summary: pd.DataFrame, column: str, average: float) -> alt.TopLevel
                  alt.Tooltip("_receita:N", title="Receita recebida")],
     )
     points = base.mark_circle(size=130, color=plots.PRIMARY, stroke="white", strokeWidth=2)
-    labels = base.mark_text(align="left", dx=9, dy=-6, fontSize=11).encode(text=f"{column}:N")
+    labels = base.mark_text(align="left", dx=9, dy=-6, fontSize=11, color=plots.text_color()).encode(text=f"{column}:N")
     rule = alt.Chart(pd.DataFrame({"media": [average]})).mark_rule(
         strokeDash=[5, 4], color=plots.NEUTRAL).encode(y="media:Q")
     return plots.finish(alt.layer(rule, points, labels), 340)
@@ -103,7 +103,7 @@ def _heatmap(filtered: pd.DataFrame, measure: str) -> alt.TopLevelMixin:
     )
     heat = base.mark_rect(stroke="white", strokeWidth=2).encode(
         color=alt.Color(f"{value}:Q", title=title, scale=alt.Scale(range=plots.HEATMAP_RANGE),
-                        legend=alt.Legend(orient="right", format="~s")),
+                        legend=alt.Legend(orient="right", format="~s", labelExpr=plots.SI_LABEL_EXPR)),
         tooltip=[alt.Tooltip("setor:N", title="Setor"), alt.Tooltip("estado:N", title="Estado"),
                  alt.Tooltip("_valor:N", title=title),
                  alt.Tooltip("quantidade_clientes:Q", title="Clientes")],
@@ -123,8 +123,8 @@ def _reading(summary: pd.DataFrame, column: str, dimension: str, average: float)
     st.info(
         f"**{top[column]}** lidera em receita, com {percentual(top['pct_receita'], 1)} do total e "
         f"{percentual(top['pct_clientes'], 1)} dos clientes. "
-        f"Em receita por cliente, **{best_ticket[column]}** é o maior ({reais(best_ticket['receita_por_cliente'])}) e "
-        f"**{worst_ticket[column]}** o menor ({reais(worst_ticket['receita_por_cliente'])}); a média é {reais(average)}. "
+        f"Em receita por cliente, **{best_ticket[column]}** é o maior ({reais_md(best_ticket['receita_por_cliente'])}) e "
+        f"**{worst_ticket[column]}** o menor ({reais_md(worst_ticket['receita_por_cliente'])}); a média é {reais_md(average)}. "
         "Mais clientes nem sempre significa mais receita por cliente."
         + (" Bases pequenas, como Amazonas e Goiás, geram médias menos estáveis." if dimension == "Estado" else "")
     )
