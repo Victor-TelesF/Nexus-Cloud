@@ -12,13 +12,23 @@
 
 Estudo de caso de análise de dados e SQL (PostgreSQL 17) sobre uma provedora fictícia de infraestrutura em nuvem B2B, acompanhando o ciclo entre cadastro, contratação, cobrança, pagamento e capacidade operacional.
 
+**Destaques**
+
+- 28 consultas em PostgreSQL organizadas em cinco domínios de negócio, com CTEs e funções de janela (participação, variação mensal e concentração de receita).
+- Resultados reproduzíveis: carga sintética com semente e data-base fixas, e exportação dos CSVs conferida por um manifesto com hash de cada consulta e de cada arquivo.
+- Dashboard interativo em Streamlit publicado online, cinco notebooks de análise e 60 testes automatizados.
+
+Para uma leitura rápida, veja o [resumo executivo](reports/executive_summary.md) e os [principais resultados](#principais-resultados).
+
 ## Estrutura do projeto
 
 - [sql/models/model.sql](sql/models/model.sql) — DDL do schema `nexus` (`clientes`, `servico`, `contratos`, `pagamentos`, `servidores`)
 - [sql/analysis/](sql/analysis/) — consultas analíticas em PostgreSQL por domínio (`customer_intelligence`, `commercial_performance`, `revenue_analytics`, `financial_risk`, `operational_economics`)
 - [seeds/seed.py](seeds/seed.py) — gerador e carga da base sintética
+- [scripts/export_datasets.py](scripts/export_datasets.py) — exportação dos CSVs e verificação do manifesto
 - [reports/datasets/](reports/datasets/) — CSVs exportados das consultas
-- [notebooks/](notebooks/) — análises exploratórias e visualizações em Jupyter
+- [reports/executive_summary.md](reports/executive_summary.md) — resumo executivo
+- [notebooks/](notebooks/) — análises em Jupyter: exploração inicial, receita por mês e categoria, diagnóstico de contratações, segmentação de clientes e concentração do saldo atrasado
 - [dashboards/app.py](dashboards/app.py) — dashboard interativo em Streamlit (lê os CSVs de `reports/datasets`)
 - [tests/](tests/) — testes automatizados
 
@@ -29,7 +39,7 @@ Estudo de caso de análise de dados e SQL (PostgreSQL 17) sobre uma provedora fi
 </p>
 
 - **Carga sintética** (`--seed 42`, `--as-of 2026-10-28`): 1.000 clientes, 20 serviços, 5.000 contratos, 30.000 cobranças e 30 servidores.
-- **Granularidade:** estime mensalidade contratada no grão de `contratos` e receita recebida/atrasos no grão de `pagamentos`; `servidores` é independente.
+- **Granularidade:** a mensalidade contratada é calculada no grão de `contratos`; a receita recebida e os atrasos, no grão de `pagamentos`. A tabela `servidores` não se liga às demais.
 
 ## Como executar
 
@@ -90,6 +100,8 @@ A exportação se recusa a gravar quando a data-base do banco difere da do manif
 | Carteira ativa | 3.738 contratos · R$ 1.065.381,00/mês estimados · R$ 497.501,89/mês de contribuição estimada |
 | Saldo atrasado | R$ 1.308.648,71 (15,37% do total cobrado) |
 | Atraso médio | 26,67 dias nas cobranças quitadas após o vencimento |
+
+Em resumo: quase metade da receita vem de Banco de dados, a dependência dos maiores clientes é baixa (os cinco maiores somam menos de 6%) e o principal risco está na cobrança, com mais de 15% do valor cobrado em atraso.
 
 Os CSVs que sustentam esses números estão em [reports/datasets/](reports/datasets/).
 
